@@ -17,3 +17,13 @@ pipeline:
                 - key: asset
                   value: <+input>
               log_level: error
+        - name: s1
+          id: s1
+          deploy:
+            uses: serviceNowCreate
+            with:
+              connector: account.testSomething
+              ticket_type: asset_task
+              fields:
+                u_servicenowtest: <+input>
+                approval: <+input>
